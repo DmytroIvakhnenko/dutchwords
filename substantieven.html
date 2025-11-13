@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dutch Vocabulary - 2.6 Substantieven (Nouns)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .vocab-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .vocab-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .dutch-word {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            flex: 1;
+        }
+        
+        .speaker-btn {
+            background: #667eea;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .speaker-btn:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+        
+        .speaker-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .reveal-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .reveal-btn:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+        
+        .reveal-btn.revealed {
+            background: #6b7280;
+        }
+        
+        .translation {
+            display: none;
+            color: #059669;
+            font-size: 16px;
+            margin-left: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .translation.show {
+            display: inline;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .control-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .reveal-all {
+            background: #10b981;
+            color: white;
+        }
+        
+        .reveal-all:hover {
+            background: #059669;
+        }
+        
+        .hide-all {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .hide-all:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>2.6 Substantieven</h1>
+        <p class="subtitle">(nouns)</p>
+        
+        <div class="controls">
+            <button class="control-btn reveal-all" onclick="revealAll()">Show All</button>
+            <button class="control-btn hide-all" onclick="hideAll()">Hide All</button>
+        </div>
+        
+        <div id="vocab-list"></div>
+    </div>
+
+    <script>
+        const vocabulary = [
+            { dutch: "het boek", translation: "the book" },
+            { dutch: "de film", translation: "the movie" },
+            { dutch: "de tafel", translation: "the table" },
+            { dutch: "de stoel", translation: "the chair" },
+            { dutch: "de pen", translation: "the pen" },
+            { dutch: "het notitieboekje", translation: "the notebook" },
+            { dutch: "het brood", translation: "the bread" },
+            { dutch: "de taart", translation: "the cake" },
+            { dutch: "de stad", translation: "the city" },
+            { dutch: "het dorp", translation: "the village" },
+            { dutch: "het land", translation: "the country" },
+            { dutch: "de man", translation: "the man, the husband" },
+            { dutch: "de vrouw", translation: "the woman, the wife" },
+            { dutch: "de vader", translation: "the father" },
+            { dutch: "de moeder", translation: "the mother" },
+            { dutch: "de broer", translation: "the brother" },
+            { dutch: "de zus", translation: "the sister" },
+            { dutch: "het meisje", translation: "the girl" },
+            { dutch: "de jongen", translation: "the boy" },
+            { dutch: "de dochter", translation: "the daughter" },
+            { dutch: "de zoon", translation: "the son" },
+            { dutch: "de oom", translation: "the uncle" },
+            { dutch: "de tante", translation: "the aunt" },
+            { dutch: "de oma", translation: "the grandmother" },
+            { dutch: "de opa", translation: "the grandfather" },
+            { dutch: "de nicht", translation: "the cousin (female) or niece, depending on context" },
+            { dutch: "de neef", translation: "the cousin (male) or nephew, depending on context" },
+            { dutch: "het gezin", translation: "the family: parent(s) and child(ren)" },
+            { dutch: "de familie", translation: "the family: including extended family" }
+        ];
+
+        function speak(text, button) {
+            // Visual feedback
+            button.style.animation = 'none';
+            setTimeout(() => {
+                button.style.animation = 'pulse 0.3s ease';
+            }, 10);
+            
+            // Google TTS
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=nl&client=tw-ob&q=${encodeURIComponent(text)}`;
+            const audio = new Audio(url);
+            audio.play().catch(err => {
+                console.error('Audio playback failed:', err);
+                // Fallback to Web Speech API
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'nl-NL';
+                utterance.rate = 0.85;
+                speechSynthesis.speak(utterance);
+            });
+        }
+
+        function toggleTranslation(index) {
+            const translation = document.getElementById(`translation-${index}`);
+            const button = document.getElementById(`btn-${index}`);
+            
+            if (translation.classList.contains('show')) {
+                translation.classList.remove('show');
+                button.textContent = 'Show';
+                button.classList.remove('revealed');
+            } else {
+                translation.classList.add('show');
+                button.textContent = 'Hide';
+                button.classList.add('revealed');
+            }
+        }
+
+        function revealAll() {
+            vocabulary.forEach((_, index) => {
+                const translation = document.getElementById(`translation-${index}`);
+                const button = document.getElementById(`btn-${index}`);
+                translation.classList.add('show');
+                button.textContent = 'Hide';
+                button.classList.add('revealed');
+            });
+        }
+
+        function hideAll() {
+            vocabulary.forEach((_, index) => {
+                const translation = document.getElementById(`translation-${index}`);
+                const button = document.getElementById(`btn-${index}`);
+                translation.classList.remove('show');
+                button.textContent = 'Show';
+                button.classList.remove('revealed');
+            });
+        }
+
+        // Render vocabulary list
+        const vocabList = document.getElementById('vocab-list');
+        vocabulary.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'vocab-item';
+            div.innerHTML = `
+                <span class="dutch-word">${item.dutch}</span>
+                <button class="speaker-btn" onclick="speak('${item.dutch.replace(/'/g, "\\'")}', this)">🔊</button>
+                <button class="reveal-btn" id="btn-${index}" onclick="toggleTranslation(${index})">Show</button>
+                <span class="translation" id="translation-${index}">${item.translation}</span>
+            `;
+            vocabList.appendChild(div);
+        });
+    </script>
+    
+    <style>
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</body>
+</html>
