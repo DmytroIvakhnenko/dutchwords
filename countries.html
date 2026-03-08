@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countries</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .vocab-item {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .vocab-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .english-word {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .article-group {
+            display: flex;
+            gap: 5px;
+        }
+
+        .article-btn {
+            padding: 8px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            color: #475569;
+            transition: all 0.2s ease;
+        }
+
+        .article-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .article-btn.correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #059669;
+        }
+
+        .article-btn.incorrect {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #dc2626;
+        }
+
+        .dutch-input {
+            padding: 8px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.2s ease;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .dutch-input:focus {
+            border-color: #667eea;
+        }
+        
+        .speaker-btn {
+            background: #667eea;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .speaker-btn:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+        
+        .speaker-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .reveal-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .reveal-btn:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+        
+        .reveal-btn.revealed {
+            background: #6b7280;
+        }
+        
+        .dutch-answer {
+            display: none;
+            color: #059669;
+            font-size: 16px;
+            font-weight: bold;
+            min-width: 100px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .dutch-answer.show {
+            display: inline;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .control-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .reveal-all {
+            background: #10b981;
+            color: white;
+        }
+        
+        .reveal-all:hover {
+            background: #059669;
+        }
+        
+        .hide-all {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .hide-all:hover {
+            background: #dc2626;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Landen</h1>
+        <p class="subtitle">countries</p>
+        
+        <div class="controls">
+            <button class="control-btn reveal-all" onclick="revealAll()">Show All Answers</button>
+            <button class="control-btn hide-all" onclick="hideAll()">Hide All Answers</button>
+        </div>
+        
+        <div id="vocab-list"></div>
+    </div>
+
+    <script>
+        const vocabulary = [
+            { dutch: "Nederland", translation: "The Netherlands" },
+            { dutch: "Nederlands", translation: "The Netherlands (adjective)" },
+            { dutch: "Australië", translation: "Australia" },
+            { dutch: "Australisch", translation: "Australia (adjective)" },
+            { dutch: "België", translation: "Belgium" },
+            { dutch: "Belgisch", translation: "Belgium (adjective)" },
+            { dutch: "Brazilië", translation: "Brazil" },
+            { dutch: "Braziliaans", translation: "Brazil (adjective)" },
+            { dutch: "China", translation: "China" },
+            { dutch: "Chinees", translation: "China (adjective)" },
+            { dutch: "Egypte", translation: "Egypt" },
+            { dutch: "Egyptisch", translation: "Egypt (adjective)" },
+            { dutch: "Engeland", translation: "England" },
+            { dutch: "Engels", translation: "England (adjective)" },
+            { dutch: "Frankrijk", translation: "France" },
+            { dutch: "Frans", translation: "France (adjective)" },
+            { dutch: "Duitsland", translation: "Germany" },
+            { dutch: "Duits", translation: "Germany (adjective)" },
+            { dutch: "India", translation: "India" },
+            { dutch: "Indiaas", translation: "India (adjective)" },
+            { dutch: "Indonesië", translation: "Indonesia" },
+            { dutch: "Indonesisch", translation: "Indonesia (adjective)" },
+            { dutch: "Ierland", translation: "Ireland" },
+            { dutch: "Iers", translation: "Ireland (adjective)" },
+            { dutch: "Italië", translation: "Italy" },
+            { dutch: "Italiaans", translation: "Italy (adjective)" },
+            { dutch: "Japan", translation: "Japan" },
+            { dutch: "Japans", translation: "Japan (adjective)" },
+            { dutch: "Kenia", translation: "Kenia" },
+            { dutch: "Keniaans", translation: "Kenia (adjective)" },
+            { dutch: "Mexico", translation: "Mexico" },
+            { dutch: "Mexicaans", translation: "Mexico (adjective)" },
+            { dutch: "Marokko", translation: "Morocco" },
+            { dutch: "Marokkaans", translation: "Morocco (adjective)" },
+            { dutch: "Polen", translation: "Poland" },
+            { dutch: "Pools", translation: "Poland (adjective)" },
+            { dutch: "Rusland", translation: "Russia" },
+            { dutch: "Russisch", translation: "Russia (adjective)" },
+            { dutch: "Schotland", translation: "Scotland" },
+            { dutch: "Schots", translation: "Scotland (adjective)" },
+            { dutch: "Zuid-Afrika", translation: "South-Africa" },
+            { dutch: "Zuid-Afrikaans", translation: "South-Africa (adjective)" },
+            { dutch: "Spanje", translation: "Spain" },
+            { dutch: "Spaans", translation: "Spain (adjective)" },
+            { dutch: "het Verenigd Koninkrijk", translation: "The UK" },
+            { dutch: "Brits", translation: "The UK (adjective)" },
+            { dutch: "de Verenigde Staten (VS)", translation: "The USA" },
+            { dutch: "Amerikaans", translation: "The USA (adjective)" },
+            { dutch: "Turkije", translation: "Turkey" },
+            { dutch: "Turks", translation: "Turkey (adjective)" },
+            { dutch: "Oekraïne", translation: "Ukraine" },
+            { dutch: "Oekraïens", translation: "Ukraine (adjective)" }
+        ];
+
+        function speak(text, button) {
+            button.style.animation = 'none';
+            setTimeout(() => {
+                button.style.animation = 'pulse 0.3s ease';
+            }, 10);
+            
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=nl&client=tw-ob&q=${encodeURIComponent(text)}`;
+            const audio = new Audio(url);
+            audio.play().catch(err => {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'nl-NL';
+                utterance.rate = 0.85;
+                speechSynthesis.speak(utterance);
+            });
+        }
+
+        function toggleAnswer(index) {
+            const answer = document.getElementById(`answer-${index}`);
+            const button = document.getElementById(`btn-${index}`);
+            
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                button.textContent = 'Show Answer';
+                button.classList.remove('revealed');
+            } else {
+                answer.classList.add('show');
+                button.textContent = 'Hide Answer';
+                button.classList.add('revealed');
+            }
+        }
+
+        function revealAll() {
+            vocabulary.forEach((_, index) => {
+                const answer = document.getElementById(`answer-${index}`);
+                const button = document.getElementById(`btn-${index}`);
+                answer.classList.add('show');
+                button.textContent = 'Hide Answer';
+                button.classList.add('revealed');
+            });
+        }
+
+        function hideAll() {
+            vocabulary.forEach((_, index) => {
+                const answer = document.getElementById(`answer-${index}`);
+                const button = document.getElementById(`btn-${index}`);
+                answer.classList.remove('show');
+                button.textContent = 'Show Answer';
+                button.classList.remove('revealed');
+            });
+        }
+
+        function checkArticle(btn, selected, expected) {
+            const parent = btn.parentElement;
+            Array.from(parent.children).forEach(child => {
+                child.classList.remove('correct', 'incorrect');
+            });
+
+            const isCorrect = (selected === expected) || (expected === 'de/het' || expected === 'het/de');
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+            } else {
+                btn.classList.add('incorrect');
+            }
+        }
+
+        function checkInput(input, correctWord) {
+            const userText = input.value.trim().toLowerCase();
+            const expectedText = correctWord.toLowerCase();
+
+            if (userText === expectedText) {
+                input.style.borderColor = '#10b981';
+                input.style.backgroundColor = '#d1fae5';
+            } else if (userText.length > 0) {
+                input.style.borderColor = '#ef4444';
+                input.style.backgroundColor = '#fee2e2';
+            } else {
+                input.style.borderColor = '#cbd5e1';
+                input.style.backgroundColor = 'transparent';
+            }
+        }
+
+        const vocabList = document.getElementById('vocab-list');
+        vocabulary.forEach((item, index) => {
+            const articleMatch = item.dutch.match(/^(de\/het|het\/de|de|het|een)\s+(.*)$/i);
+            const expectedArticle = articleMatch ? articleMatch[1].toLowerCase() : '';
+            const expectedWord = articleMatch ? articleMatch[2] : item.dutch;
+
+            let articleGroupHtml = '';
+            if (expectedArticle === 'de' || expectedArticle === 'het' || expectedArticle === 'de/het' || expectedArticle === 'het/de') {
+                articleGroupHtml = `
+                    <div class="article-group">
+                        <button class="article-btn" onclick="checkArticle(this, 'de', '${expectedArticle}')">de</button>
+                        <button class="article-btn" onclick="checkArticle(this, 'het', '${expectedArticle}')">het</button>
+                    </div>
+                `;
+            } else if (expectedArticle === 'een') {
+                articleGroupHtml = `
+                    <div class="article-group">
+                        <button class="article-btn" onclick="checkArticle(this, 'een', 'een')">een</button>
+                    </div>
+                `;
+            }
+
+            const div = document.createElement('div');
+            div.className = 'vocab-item';
+            div.innerHTML = `
+                <span class="english-word">${item.translation}</span>
+                ${articleGroupHtml}
+                <input type="text" class="dutch-input" placeholder="Type word..." onkeyup="checkInput(this, '${expectedWord.replace(/'/g, "\\'")}')">
+                <button class="speaker-btn" onclick="speak('${item.dutch.replace(/'/g, "\\'")}', this)">🔊</button>
+                <button class="reveal-btn" id="btn-${index}" onclick="toggleAnswer(${index})">Show Answer</button>
+                <span class="dutch-answer" id="answer-${index}">${item.dutch}</span>
+            `;
+            vocabList.appendChild(div);
+        });
+    </script>
+</body>
+</html>

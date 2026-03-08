@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numbers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .vocab-item {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .vocab-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .english-word {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .article-group {
+            display: flex;
+            gap: 5px;
+        }
+
+        .article-btn {
+            padding: 8px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            color: #475569;
+            transition: all 0.2s ease;
+        }
+
+        .article-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .article-btn.correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #059669;
+        }
+
+        .article-btn.incorrect {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #dc2626;
+        }
+
+        .dutch-input {
+            padding: 8px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.2s ease;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .dutch-input:focus {
+            border-color: #667eea;
+        }
+        
+        .speaker-btn {
+            background: #667eea;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .speaker-btn:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+        
+        .speaker-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .reveal-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .reveal-btn:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+        
+        .reveal-btn.revealed {
+            background: #6b7280;
+        }
+        
+        .dutch-answer {
+            display: none;
+            color: #059669;
+            font-size: 16px;
+            font-weight: bold;
+            min-width: 100px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .dutch-answer.show {
+            display: inline;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .control-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .reveal-all {
+            background: #10b981;
+            color: white;
+        }
+        
+        .reveal-all:hover {
+            background: #059669;
+        }
+        
+        .hide-all {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .hide-all:hover {
+            background: #dc2626;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Getallen</h1>
+        <p class="subtitle">numbers</p>
+        
+        <div class="controls">
+            <button class="control-btn reveal-all" onclick="revealAll()">Show All Answers</button>
+            <button class="control-btn hide-all" onclick="hideAll()">Hide All Answers</button>
+        </div>
+        
+        <div id="vocab-list"></div>
+    </div>
+
+    <script>
+        const vocabulary = [
+            { dutch: "nul", translation: "0" },
+            { dutch: "één", translation: "1" },
+            { dutch: "twee", translation: "2" },
+            { dutch: "drie", translation: "3" },
+            { dutch: "vier", translation: "4" },
+            { dutch: "vijf", translation: "5" },
+            { dutch: "zes", translation: "6" },
+            { dutch: "zeven", translation: "7" },
+            { dutch: "acht", translation: "8" },
+            { dutch: "negen", translation: "9" },
+            { dutch: "tien", translation: "10" },
+            { dutch: "elf", translation: "11" },
+            { dutch: "twaalf", translation: "12" },
+            { dutch: "dertien", translation: "13" },
+            { dutch: "veertien", translation: "14" },
+            { dutch: "vijftien", translation: "15" },
+            { dutch: "zestien", translation: "16" },
+            { dutch: "zeventien", translation: "17" },
+            { dutch: "achttien", translation: "18" },
+            { dutch: "negentien", translation: "19" },
+            { dutch: "twintig", translation: "20" },
+            { dutch: "eenentwintig", translation: "21" },
+            { dutch: "tweeëntwintig", translation: "22" },
+            { dutch: "drieëntwintig", translation: "23" },
+            { dutch: "vierentwintig", translation: "24" },
+            { dutch: "vijfentwintig", translation: "25" },
+            { dutch: "zesentwintig", translation: "26" },
+            { dutch: "zevenentwintig", translation: "27" },
+            { dutch: "achtentwintig", translation: "28" },
+            { dutch: "negenentwintig", translation: "29" },
+            { dutch: "dertig", translation: "30" },
+            { dutch: "veertig", translation: "40" },
+            { dutch: "vijftig", translation: "50" },
+            { dutch: "zestig", translation: "60" },
+            { dutch: "zeventig", translation: "70" },
+            { dutch: "tachtig", translation: "80" },
+            { dutch: "negentig", translation: "90" },
+            { dutch: "honderd", translation: "100" },
+            { dutch: "duizend", translation: "1000" },
+            { dutch: "miljoen", translation: "1,000,000" }
+        ];
+
+        function speak(text, button) {
+            button.style.animation = 'none';
+            setTimeout(() => {
+                button.style.animation = 'pulse 0.3s ease';
+            }, 10);
+            
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=nl&client=tw-ob&q=${encodeURIComponent(text)}`;
+            const audio = new Audio(url);
+            audio.play().catch(err => {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'nl-NL';
+                utterance.rate = 0.85;
+                speechSynthesis.speak(utterance);
+            });
+        }
+
+        function toggleAnswer(index) {
+            const answer = document.getElementById(`answer-${index}`);
+            const button = document.getElementById(`btn-${index}`);
+            
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                button.textContent = 'Show Answer';
+                button.classList.remove('revealed');
+            } else {
+                answer.classList.add('show');
+                button.textContent = 'Hide Answer';
+                button.classList.add('revealed');
+            }
+        }
+
+        function revealAll() {
+            vocabulary.forEach((_, index) => {
+                const answer = document.getElementById(`answer-${index}`);
+                const button = document.getElementById(`btn-${index}`);
+                answer.classList.add('show');
+                button.textContent = 'Hide Answer';
+                button.classList.add('revealed');
+            });
+        }
+
+        function hideAll() {
+            vocabulary.forEach((_, index) => {
+                const answer = document.getElementById(`answer-${index}`);
+                const button = document.getElementById(`btn-${index}`);
+                answer.classList.remove('show');
+                button.textContent = 'Show Answer';
+                button.classList.remove('revealed');
+            });
+        }
+
+        function checkArticle(btn, selected, expected) {
+            const parent = btn.parentElement;
+            Array.from(parent.children).forEach(child => {
+                child.classList.remove('correct', 'incorrect');
+            });
+
+            const isCorrect = (selected === expected) || (expected === 'de/het' || expected === 'het/de');
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+            } else {
+                btn.classList.add('incorrect');
+            }
+        }
+
+        function checkInput(input, correctWord) {
+            const userText = input.value.trim().toLowerCase();
+            const expectedText = correctWord.toLowerCase();
+
+            if (userText === expectedText) {
+                input.style.borderColor = '#10b981';
+                input.style.backgroundColor = '#d1fae5';
+            } else if (userText.length > 0) {
+                input.style.borderColor = '#ef4444';
+                input.style.backgroundColor = '#fee2e2';
+            } else {
+                input.style.borderColor = '#cbd5e1';
+                input.style.backgroundColor = 'transparent';
+            }
+        }
+
+        const vocabList = document.getElementById('vocab-list');
+        vocabulary.forEach((item, index) => {
+            const articleMatch = item.dutch.match(/^(de\/het|het\/de|de|het|een)\s+(.*)$/i);
+            const expectedArticle = articleMatch ? articleMatch[1].toLowerCase() : '';
+            const expectedWord = articleMatch ? articleMatch[2] : item.dutch;
+
+            let articleGroupHtml = '';
+            if (expectedArticle === 'de' || expectedArticle === 'het' || expectedArticle === 'de/het' || expectedArticle === 'het/de') {
+                articleGroupHtml = `
+                    <div class="article-group">
+                        <button class="article-btn" onclick="checkArticle(this, 'de', '${expectedArticle}')">de</button>
+                        <button class="article-btn" onclick="checkArticle(this, 'het', '${expectedArticle}')">het</button>
+                    </div>
+                `;
+            } else if (expectedArticle === 'een') {
+                articleGroupHtml = `
+                    <div class="article-group">
+                        <button class="article-btn" onclick="checkArticle(this, 'een', 'een')">een</button>
+                    </div>
+                `;
+            }
+
+            const div = document.createElement('div');
+            div.className = 'vocab-item';
+            div.innerHTML = `
+                <span class="english-word">${item.translation}</span>
+                ${articleGroupHtml}
+                <input type="text" class="dutch-input" placeholder="Type word..." onkeyup="checkInput(this, '${expectedWord.replace(/'/g, "\\'")}')">
+                <button class="speaker-btn" onclick="speak('${item.dutch.replace(/'/g, "\\'")}', this)">🔊</button>
+                <button class="reveal-btn" id="btn-${index}" onclick="toggleAnswer(${index})">Show Answer</button>
+                <span class="dutch-answer" id="answer-${index}">${item.dutch}</span>
+            `;
+            vocabList.appendChild(div);
+        });
+    </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dutch Vocabulary - 2.6 Substantieven (Nouns)</title>
+    <title>Substantieven (nouns)</title>
     <style>
         * {
             margin: 0;
@@ -19,7 +19,7 @@
         }
         
         .container {
-            max-width: 600px;
+            max-width: 900px;
             margin: 0 auto;
             background: white;
             border-radius: 20px;
@@ -42,6 +42,8 @@
         .vocab-item {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
             padding: 15px;
             margin-bottom: 10px;
             background: #f8f9fa;
@@ -54,11 +56,60 @@
             transform: translateX(5px);
         }
         
-        .dutch-word {
-            font-size: 18px;
+        .english-word {
+            font-size: 16px;
             font-weight: 600;
             color: #2c3e50;
             flex: 1;
+            min-width: 150px;
+        }
+
+        .article-group {
+            display: flex;
+            gap: 5px;
+        }
+
+        .article-btn {
+            padding: 8px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            color: #475569;
+            transition: all 0.2s ease;
+        }
+
+        .article-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .article-btn.correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #059669;
+        }
+
+        .article-btn.incorrect {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #dc2626;
+        }
+
+        .dutch-input {
+            padding: 8px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.2s ease;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .dutch-input:focus {
+            border-color: #667eea;
         }
         
         .speaker-btn {
@@ -69,7 +120,6 @@
             height: 40px;
             font-size: 20px;
             cursor: pointer;
-            margin: 0 10px;
             transition: all 0.2s ease;
             display: flex;
             align-items: center;
@@ -106,15 +156,16 @@
             background: #6b7280;
         }
         
-        .translation {
+        .dutch-answer {
             display: none;
             color: #059669;
             font-size: 16px;
-            margin-left: 10px;
+            font-weight: bold;
+            min-width: 100px;
             animation: fadeIn 0.3s ease;
         }
         
-        .translation.show {
+        .dutch-answer.show {
             display: inline;
         }
         
@@ -162,16 +213,21 @@
         .hide-all:hover {
             background: #dc2626;
         }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>2.6 Substantieven</h1>
-        <p class="subtitle">(nouns)</p>
+        <h1>Substantieven 1</h1>
+        <p class="subtitle">Nouns and Pronouns</p>
         
         <div class="controls">
-            <button class="control-btn reveal-all" onclick="revealAll()">Show All</button>
-            <button class="control-btn hide-all" onclick="hideAll()">Hide All</button>
+            <button class="control-btn reveal-all" onclick="revealAll()">Show All Answers</button>
+            <button class="control-btn hide-all" onclick="hideAll()">Hide All Answers</button>
         </div>
         
         <div id="vocab-list"></div>
@@ -179,6 +235,21 @@
 
     <script>
         const vocabulary = [
+            { dutch: "een auto", translation: "a car" },
+            { dutch: "een fiets", translation: "a bike" },
+            { dutch: "een kind", translation: "a child" },
+            { dutch: "een hond", translation: "a dog" },
+            { dutch: "een kat", translation: "a cat" },
+            { dutch: "een biertje", translation: "a (glass/bottle of) beer" },
+            { dutch: "een wijntje", translation: "a (glass of) wine" },
+            { dutch: "een televisie", translation: "a television" },
+            { dutch: "een laptop", translation: "a laptop" },
+            { dutch: "een computer", translation: "a computer" },
+            { dutch: "een telefoon", translation: "a (mobile) phone" },
+            { dutch: "een vraag", translation: "a question" },
+            { dutch: "een opmerking", translation: "a comment/remark" },
+            { dutch: "een vriend", translation: "a male friend / a boyfriend" },
+            { dutch: "een vriendin", translation: "a female friend / a girlfriend" },
             { dutch: "het boek", translation: "the book" },
             { dutch: "de film", translation: "the movie" },
             { dutch: "de tafel", translation: "the table" },
@@ -207,22 +278,27 @@
             { dutch: "de nicht", translation: "the cousin (female) or niece, depending on context" },
             { dutch: "de neef", translation: "the cousin (male) or nephew, depending on context" },
             { dutch: "het gezin", translation: "the family: parent(s) and child(ren)" },
-            { dutch: "de familie", translation: "the family: including extended family" }
+            { dutch: "de familie", translation: "the family: including extended family" },
+            { dutch: "ik", translation: "I" },
+            { dutch: "jij/je", translation: "you (informal, sing.)" },
+            { dutch: "u", translation: "you (formal)" },
+            { dutch: "hij", translation: "he" },
+            { dutch: "zij/ze", translation: "she" },
+            { dutch: "het", translation: "it" },
+            { dutch: "wij/we", translation: "we" },
+            { dutch: "jullie", translation: "you (informal, plural)" },
+            { dutch: "zij/ze", translation: "they" }
         ];
 
         function speak(text, button) {
-            // Visual feedback
             button.style.animation = 'none';
             setTimeout(() => {
                 button.style.animation = 'pulse 0.3s ease';
             }, 10);
             
-            // Google TTS
             const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=nl&client=tw-ob&q=${encodeURIComponent(text)}`;
             const audio = new Audio(url);
             audio.play().catch(err => {
-                console.error('Audio playback failed:', err);
-                // Fallback to Web Speech API
                 const utterance = new SpeechSynthesisUtterance(text);
                 utterance.lang = 'nl-NL';
                 utterance.rate = 0.85;
@@ -230,61 +306,106 @@
             });
         }
 
-        function toggleTranslation(index) {
-            const translation = document.getElementById(`translation-${index}`);
+        function toggleAnswer(index) {
+            const answer = document.getElementById(`answer-${index}`);
             const button = document.getElementById(`btn-${index}`);
             
-            if (translation.classList.contains('show')) {
-                translation.classList.remove('show');
-                button.textContent = 'Show';
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                button.textContent = 'Show Answer';
                 button.classList.remove('revealed');
             } else {
-                translation.classList.add('show');
-                button.textContent = 'Hide';
+                answer.classList.add('show');
+                button.textContent = 'Hide Answer';
                 button.classList.add('revealed');
             }
         }
 
         function revealAll() {
             vocabulary.forEach((_, index) => {
-                const translation = document.getElementById(`translation-${index}`);
+                const answer = document.getElementById(`answer-${index}`);
                 const button = document.getElementById(`btn-${index}`);
-                translation.classList.add('show');
-                button.textContent = 'Hide';
+                answer.classList.add('show');
+                button.textContent = 'Hide Answer';
                 button.classList.add('revealed');
             });
         }
 
         function hideAll() {
             vocabulary.forEach((_, index) => {
-                const translation = document.getElementById(`translation-${index}`);
+                const answer = document.getElementById(`answer-${index}`);
                 const button = document.getElementById(`btn-${index}`);
-                translation.classList.remove('show');
-                button.textContent = 'Show';
+                answer.classList.remove('show');
+                button.textContent = 'Show Answer';
                 button.classList.remove('revealed');
             });
         }
 
-        // Render vocabulary list
+        function checkArticle(btn, selected, expected) {
+            const parent = btn.parentElement;
+            Array.from(parent.children).forEach(child => {
+                child.classList.remove('correct', 'incorrect');
+            });
+
+            const isCorrect = (selected === expected) || (expected === 'de/het' || expected === 'het/de');
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+            } else {
+                btn.classList.add('incorrect');
+            }
+        }
+
+        function checkInput(input, correctWord) {
+            const userText = input.value.trim().toLowerCase();
+            const expectedText = correctWord.toLowerCase();
+
+            if (userText === expectedText) {
+                input.style.borderColor = '#10b981';
+                input.style.backgroundColor = '#d1fae5';
+            } else if (userText.length > 0) {
+                input.style.borderColor = '#ef4444';
+                input.style.backgroundColor = '#fee2e2';
+            } else {
+                input.style.borderColor = '#cbd5e1';
+                input.style.backgroundColor = 'transparent';
+            }
+        }
+
         const vocabList = document.getElementById('vocab-list');
         vocabulary.forEach((item, index) => {
+            const articleMatch = item.dutch.match(/^(de\/het|het\/de|de|het|een)\s+(.*)$/i);
+            const expectedArticle = articleMatch ? articleMatch[1].toLowerCase() : '';
+            const expectedWord = articleMatch ? articleMatch[2] : item.dutch;
+
+            let articleGroupHtml = '';
+            if (expectedArticle === 'de' || expectedArticle === 'het' || expectedArticle === 'de/het' || expectedArticle === 'het/de') {
+                articleGroupHtml = `
+                    <div class="article-group">
+                        <button class="article-btn" onclick="checkArticle(this, 'de', '${expectedArticle}')">de</button>
+                        <button class="article-btn" onclick="checkArticle(this, 'het', '${expectedArticle}')">het</button>
+                    </div>
+                `;
+            } else if (expectedArticle === 'een') {
+                articleGroupHtml = `
+                    <div class="article-group">
+                        <button class="article-btn" onclick="checkArticle(this, 'een', 'een')">een</button>
+                    </div>
+                `;
+            }
+
             const div = document.createElement('div');
             div.className = 'vocab-item';
             div.innerHTML = `
-                <span class="dutch-word">${item.dutch}</span>
+                <span class="english-word">${item.translation}</span>
+                ${articleGroupHtml}
+                <input type="text" class="dutch-input" placeholder="Type word..." onkeyup="checkInput(this, '${expectedWord.replace(/'/g, "\\'")}')">
                 <button class="speaker-btn" onclick="speak('${item.dutch.replace(/'/g, "\\'")}', this)">🔊</button>
-                <button class="reveal-btn" id="btn-${index}" onclick="toggleTranslation(${index})">Show</button>
-                <span class="translation" id="translation-${index}">${item.translation}</span>
+                <button class="reveal-btn" id="btn-${index}" onclick="toggleAnswer(${index})">Show Answer</button>
+                <span class="dutch-answer" id="answer-${index}">${item.dutch}</span>
             `;
             vocabList.appendChild(div);
         });
     </script>
-    
-    <style>
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-    </style>
 </body>
 </html>

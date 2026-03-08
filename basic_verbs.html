@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic verbs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .verb-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #ffffff;
+            border: 2px solid #f1f5f9;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .verb-header {
+            font-size: 22px;
+            color: #1e293b;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .vocab-item {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .infinitive-item {
+            background: #e0e7ff;
+            border: 2px solid #c7d2fe;
+            margin-bottom: 25px;
+        }
+
+        .infinitive-item .pronoun {
+            color: #3730a3;
+            font-style: italic;
+        }
+        
+        .vocab-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .infinitive-item:hover {
+            background: #e0e7ff;
+        }
+        
+        .pronoun {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            flex: 1;
+            min-width: 120px;
+            max-width: 150px;
+        }
+
+        .dutch-input {
+            padding: 8px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.2s ease;
+            flex: 2;
+            min-width: 150px;
+        }
+
+        .dutch-input:focus {
+            border-color: #667eea;
+        }
+        
+        .speaker-btn {
+            background: #667eea;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .speaker-btn:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+        
+        .speaker-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .reveal-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .reveal-btn:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+        
+        .reveal-btn.revealed {
+            background: #6b7280;
+        }
+        
+        .dutch-answer {
+            display: none;
+            color: #059669;
+            font-size: 16px;
+            font-weight: bold;
+            min-width: 100px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .dutch-answer.show {
+            display: inline;
+        }
+
+        .verb-notes {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #451a03;
+            line-height: 1.5;
+        }
+
+        .verb-notes strong {
+            color: #b45309;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .control-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .reveal-all {
+            background: #10b981;
+            color: white;
+        }
+        
+        .reveal-all:hover {
+            background: #059669;
+        }
+        
+        .hide-all {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .hide-all:hover {
+            background: #dc2626;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Basic verbs</h1>
+        
+        <div class="controls">
+            <button class="control-btn reveal-all" onclick="revealAll()">Show All Answers</button>
+            <button class="control-btn hide-all" onclick="hideAll()">Hide All Answers</button>
+        </div>
+        
+        <div id="verbs-container"></div>
+    </div>
+
+    <script>
+        const verbsData = [
+            {
+                name: "zijn",
+                translation: "to be",
+                notes: "Question: ben jij/je ...?<br>Question: bent u ...?<br><br><strong>Let op:</strong> the verb 'zijn' is irregular; you'll have to memorize each conjugation (= each form for each subject).",
+                conjugations: [
+                    { pronoun: "ik", form: "ben" },
+                    { pronoun: "jij/je", form: "bent" },
+                    { pronoun: "u", form: "bent" },
+                    { pronoun: "hij/zij/het", form: "is" },
+                    { pronoun: "wij/we", form: "zijn" },
+                    { pronoun: "jullie", form: "zijn" },
+                    { pronoun: "zij/ze", form: "zijn" }
+                ]
+            },
+            {
+                name: "hebben",
+                translation: "to have",
+                notes: "Question: heb jij/je ...?<br>Question: hebt/heeft u ...?<br><br><strong>Let op:</strong> the verb 'hebben' is irregular; you will have to memorize each conjugation (= each form for each subject).",
+                conjugations: [
+                    { pronoun: "ik", form: "heb" },
+                    { pronoun: "jij/je", form: "hebt" },
+                    { pronoun: "u", form: "hebt/heeft" },
+                    { pronoun: "hij/zij/het", form: "heeft" },
+                    { pronoun: "wij/we", form: "hebben" },
+                    { pronoun: "jullie", form: "hebben" },
+                    { pronoun: "zij/ze", form: "hebben" }
+                ]
+            },
+            {
+                name: "heten",
+                translation: "to be named/called",
+                notes: "Question: heet jij/je ...?<br>Question: heet u ...?",
+                conjugations: [
+                    { pronoun: "ik", form: "heet" },
+                    { pronoun: "jij/je", form: "heet" },
+                    { pronoun: "u", form: "heet" },
+                    { pronoun: "hij/zij/het", form: "heet" },
+                    { pronoun: "wij/we", form: "heten" },
+                    { pronoun: "jullie", form: "heten" },
+                    { pronoun: "zij/ze", form: "heten" }
+                ]
+            },
+            {
+                name: "komen (uit)",
+                translation: "to come from",
+                notes: "Question: kom jij/je ...?<br>Question: komt u ...?",
+                conjugations: [
+                    { pronoun: "ik", form: "kom" },
+                    { pronoun: "jij/je", form: "komt" },
+                    { pronoun: "u", form: "komt" },
+                    { pronoun: "hij/zij/het", form: "komt" },
+                    { pronoun: "wij/we", form: "komen" },
+                    { pronoun: "jullie", form: "komen" },
+                    { pronoun: "zij/ze", form: "komen" }
+                ]
+            },
+            {
+                name: "wonen (in)",
+                translation: "to live in",
+                notes: "Question: woon jij/je ...?<br>Question: woont u ...?",
+                conjugations: [
+                    { pronoun: "ik", form: "woon" },
+                    { pronoun: "jij/je", form: "woont" },
+                    { pronoun: "u", form: "woont" },
+                    { pronoun: "hij/zij/het", form: "woont" },
+                    { pronoun: "wij/we", form: "wonen" },
+                    { pronoun: "jullie", form: "wonen" },
+                    { pronoun: "zij/ze", form: "wonen" }
+                ]
+            }
+        ];
+
+        function speak(text, button) {
+            button.style.animation = 'none';
+            setTimeout(() => {
+                button.style.animation = 'pulse 0.3s ease';
+            }, 10);
+            
+            const speechText = text.replace('/', ' of ');
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=nl&client=tw-ob&q=${encodeURIComponent(speechText)}`;
+            const audio = new Audio(url);
+            audio.play().catch(err => {
+                const utterance = new SpeechSynthesisUtterance(speechText);
+                utterance.lang = 'nl-NL';
+                utterance.rate = 0.85;
+                speechSynthesis.speak(utterance);
+            });
+        }
+
+        function toggleAnswer(id) {
+            const answer = document.getElementById(`answer-${id}`);
+            const button = document.getElementById(`btn-${id}`);
+            
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                button.textContent = 'Show Answer';
+                button.classList.remove('revealed');
+            } else {
+                answer.classList.add('show');
+                button.textContent = 'Hide Answer';
+                button.classList.add('revealed');
+            }
+        }
+
+        function revealAll() {
+            document.querySelectorAll('.dutch-answer').forEach(answer => answer.classList.add('show'));
+            document.querySelectorAll('.reveal-btn').forEach(button => {
+                button.textContent = 'Hide Answer';
+                button.classList.add('revealed');
+            });
+        }
+
+        function hideAll() {
+            document.querySelectorAll('.dutch-answer').forEach(answer => answer.classList.remove('show'));
+            document.querySelectorAll('.reveal-btn').forEach(button => {
+                button.textContent = 'Show Answer';
+                button.classList.remove('revealed');
+            });
+        }
+
+        function checkInput(input, correctForm) {
+            const userText = input.value.trim().toLowerCase();
+            const correctText = correctForm.toLowerCase();
+            const options = correctText.split('/');
+
+            if (userText === correctText || options.includes(userText)) {
+                input.style.borderColor = '#10b981';
+                input.style.backgroundColor = '#d1fae5';
+            } else if (userText.length > 0) {
+                input.style.borderColor = '#ef4444';
+                input.style.backgroundColor = '#fee2e2';
+            } else {
+                input.style.borderColor = '#cbd5e1';
+                input.style.backgroundColor = 'transparent';
+            }
+        }
+
+        const verbsContainer = document.getElementById('verbs-container');
+        
+        verbsData.forEach((verbData, verbIndex) => {
+            const section = document.createElement('div');
+            section.className = 'verb-section';
+            
+            let htmlContent = `
+                <h2 class="verb-header">The verb '${verbData.translation}'</h2>
+                <div class="vocab-item infinitive-item">
+                    <span class="pronoun">infinitive</span>
+                    <input type="text" class="dutch-input" placeholder="Type infinitive..." onkeyup="checkInput(this, '${verbData.name.replace(/'/g, "\\'")}')">
+                    <button class="speaker-btn" onclick="speak('${verbData.name.replace(/'/g, "\\'")}', this)">🔊</button>
+                    <button class="reveal-btn" id="btn-inf-${verbIndex}" onclick="toggleAnswer('inf-${verbIndex}')">Show Answer</button>
+                    <span class="dutch-answer" id="answer-inf-${verbIndex}">${verbData.name}</span>
+                </div>
+            `;
+            
+            verbData.conjugations.forEach((item, conjIndex) => {
+                const uniqueId = `${verbIndex}-${conjIndex}`;
+                htmlContent += `
+                    <div class="vocab-item">
+                        <span class="pronoun">${item.pronoun}</span>
+                        <input type="text" class="dutch-input" placeholder="Type verb form..." onkeyup="checkInput(this, '${item.form.replace(/'/g, "\\'")}')">
+                        <button class="speaker-btn" onclick="speak('${item.pronoun} ${item.form.replace(/'/g, "\\'")}', this)">🔊</button>
+                        <button class="reveal-btn" id="btn-${uniqueId}" onclick="toggleAnswer('${uniqueId}')">Show Answer</button>
+                        <span class="dutch-answer" id="answer-${uniqueId}">${item.form}</span>
+                    </div>
+                `;
+            });
+
+            if (verbData.notes) {
+                htmlContent += `<div class="verb-notes">${verbData.notes}</div>`;
+            }
+            
+            section.innerHTML = htmlContent;
+            verbsContainer.appendChild(section);
+        });
+    </script>
+</body>
+</html>

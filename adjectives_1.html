@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adjectieven (Adjectives)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .vocab-item {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .vocab-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .english-word {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .dutch-input {
+            padding: 8px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.2s ease;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .dutch-input:focus {
+            border-color: #667eea;
+        }
+        
+        .speaker-btn {
+            background: #667eea;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .speaker-btn:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+        
+        .speaker-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .reveal-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .reveal-btn:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+        
+        .reveal-btn.revealed {
+            background: #6b7280;
+        }
+        
+        .dutch-answer {
+            display: none;
+            color: #059669;
+            font-size: 16px;
+            font-weight: bold;
+            min-width: 100px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .dutch-answer.show {
+            display: inline;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .control-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .reveal-all {
+            background: #10b981;
+            color: white;
+        }
+        
+        .reveal-all:hover {
+            background: #059669;
+        }
+        
+        .hide-all {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .hide-all:hover {
+            background: #dc2626;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Adjectieven 1</h1>
+        <p class="subtitle">Adjectives</p>
+        
+        <div class="controls">
+            <button class="control-btn reveal-all" onclick="revealAll()">Show All Answers</button>
+            <button class="control-btn hide-all" onclick="hideAll()">Hide All Answers</button>
+        </div>
+        
+        <div id="vocab-list"></div>
+    </div>
+
+    <script>
+        const vocabulary = [
+            { dutch: "aardig", translation: "kind (or: nice)" },
+            { dutch: "onaardig", translation: "unkind" },
+            { dutch: "belangrijk", translation: "important" },
+            { dutch: "onbelangrijk", translation: "unimportant" },
+            { dutch: "interessant", translation: "interesting" },
+            { dutch: "oninteressant", translation: "uninteresting" },
+            { dutch: "lekker", translation: "tasty (or: nice)" },
+            { dutch: "vies", translation: "disgusting, dirty" },
+            { dutch: "leuk", translation: "fun (or: nice)" },
+            { dutch: "saai", translation: "boring" },
+            { dutch: "groot", translation: "big" },
+            { dutch: "klein", translation: "small, little" },
+            { dutch: "moeilijk", translation: "difficult" },
+            { dutch: "makkelijk", translation: "easy" },
+            { dutch: "oud", translation: "old" },
+            { dutch: "jong", translation: "young" },
+            { dutch: "nieuw", translation: "new" },
+            { dutch: "mooi", translation: "beautiful" },
+            { dutch: "lelijk", translation: "ugly" },
+            { dutch: "gevaarlijk", translation: "dangerous" },
+            { dutch: "veilig", translation: "safe" },
+            { dutch: "druk", translation: "busy" },
+            { dutch: "rustig", translation: "calm, quiet" },
+            { dutch: "duidelijk", translation: "clear" },
+            { dutch: "onduidelijk", translation: "unclear" },
+            { dutch: "goed", translation: "good" },
+            { dutch: "slecht", translation: "bad" },
+            { dutch: "gezellig", translation: "\"cosy\" (often about having a good time with other people)" },
+            { dutch: "ongezellig", translation: "\"not cosy\" (often about having a bad time with other people)" },
+            { dutch: "spannend", translation: "exciting (but making you a little nervous at the same time)" },
+            { dutch: "ontspannend", translation: "relaxing" },
+            { dutch: "eng", translation: "scary" },
+            { dutch: "grappig", translation: "funny" },
+            { dutch: "duur", translation: "expensive" },
+            { dutch: "goedkoop", translation: "cheap" },
+            { dutch: "modern", translation: "modern" },
+            { dutch: "ouderwets", translation: "old-fashioned" },
+            { dutch: "bijzonder", translation: "special" },
+            { dutch: "raar", translation: "weird" },
+            { dutch: "normaal", translation: "normal" }
+        ];
+
+        function speak(text, button) {
+            button.style.animation = 'none';
+            setTimeout(() => {
+                button.style.animation = 'pulse 0.3s ease';
+            }, 10);
+            
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=nl&client=tw-ob&q=${encodeURIComponent(text)}`;
+            const audio = new Audio(url);
+            audio.play().catch(err => {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'nl-NL';
+                utterance.rate = 0.85;
+                speechSynthesis.speak(utterance);
+            });
+        }
+
+        function toggleAnswer(index) {
+            const answer = document.getElementById(`answer-${index}`);
+            const button = document.getElementById(`btn-${index}`);
+            
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                button.textContent = 'Show Answer';
+                button.classList.remove('revealed');
+            } else {
+                answer.classList.add('show');
+                button.textContent = 'Hide Answer';
+                button.classList.add('revealed');
+            }
+        }
+
+        function revealAll() {
+            vocabulary.forEach((_, index) => {
+                const answer = document.getElementById(`answer-${index}`);
+                const button = document.getElementById(`btn-${index}`);
+                answer.classList.add('show');
+                button.textContent = 'Hide Answer';
+                button.classList.add('revealed');
+            });
+        }
+
+        function hideAll() {
+            vocabulary.forEach((_, index) => {
+                const answer = document.getElementById(`answer-${index}`);
+                const button = document.getElementById(`btn-${index}`);
+                answer.classList.remove('show');
+                button.textContent = 'Show Answer';
+                button.classList.remove('revealed');
+            });
+        }
+
+        function checkInput(input, correctWord) {
+            const userText = input.value.trim().toLowerCase();
+            const expectedText = correctWord.toLowerCase();
+
+            if (userText === expectedText) {
+                input.style.borderColor = '#10b981';
+                input.style.backgroundColor = '#d1fae5';
+            } else if (userText.length > 0) {
+                input.style.borderColor = '#ef4444';
+                input.style.backgroundColor = '#fee2e2';
+            } else {
+                input.style.borderColor = '#cbd5e1';
+                input.style.backgroundColor = 'transparent';
+            }
+        }
+
+        const vocabList = document.getElementById('vocab-list');
+        vocabulary.forEach((item, index) => {
+            const expectedWord = item.dutch;
+
+            const div = document.createElement('div');
+            div.className = 'vocab-item';
+            div.innerHTML = `
+                <span class="english-word">${item.translation}</span>
+                <input type="text" class="dutch-input" placeholder="Type adjective..." onkeyup="checkInput(this, '${expectedWord.replace(/'/g, "\\'")}')">
+                <button class="speaker-btn" onclick="speak('${item.dutch.replace(/'/g, "\\'")}', this)">🔊</button>
+                <button class="reveal-btn" id="btn-${index}" onclick="toggleAnswer(${index})">Show Answer</button>
+                <span class="dutch-answer" id="answer-${index}">${item.dutch}</span>
+            `;
+            vocabList.appendChild(div);
+        });
+    </script>
+</body>
+</html>
